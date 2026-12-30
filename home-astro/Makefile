@@ -26,7 +26,7 @@ TARGET_FOLDER := /tmp/hongkailiu.github.io-local
 pre-release: build
 	echo "TARGET_FOLDER: $(TARGET_FOLDER)"
 	rm -rfv "$(TARGET_FOLDER)"
-	git clone https://github.com/hongkailiu/hongkailiu.github.io.git "$(TARGET_FOLDER)"
+	git clone git@github.com:hongkailiu/hongkailiu.github.io.git "$(TARGET_FOLDER)"
 	rm -rfv "$(TARGET_FOLDER)"/*
 	cp -rv ./docs/* "$(TARGET_FOLDER)"
 	git -C "$(TARGET_FOLDER)" checkout README.md
@@ -48,7 +48,7 @@ pre-release: build
 ### release
 .PHONY : release
 release:
-	git -C /tmp/hongkailiu.github.io-local/ push
+	git -C "$(TARGET_FOLDER)" push
 
 .PHONY : smoke
 smoke: build
