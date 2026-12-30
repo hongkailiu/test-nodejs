@@ -1,0 +1,35 @@
+---
+import '../styles/global.css';
+import { ui, type Lang } from '../i18n/ui';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import GitHubCorner from '../components/GitHubCorner.astro';
+
+interface Props { lang: Lang; title?: string; }
+const { lang, title = 'Hongkai Liu' } = Astro.props;
+const t = ui[lang];
+const buildVersion = process.env.BUILD_VERSION ?? 'dev';
+const buildAt = process.env.BUILD_AT ?? 'dev';
+---
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="build-version" content={buildVersion}>
+    <meta name="build-at" content={buildAt}>
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="alternate" hreflang="en" href="/en/">
+    <link rel="alternate" hreflang="zh-CN" href="/zh/">
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skipToContent}</a>
+    <Nav lang={lang} />
+    <GitHubCorner />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

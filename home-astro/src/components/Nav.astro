@@ -1,0 +1,16 @@
+---
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; }
+const { lang } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'en' ? 'zh' : 'en';
+const otherPrefix = `/${other}`;
+// Swap only the leading locale segment; default to that locale's home.
+const path = Astro.url.pathname.replace(/^\/(en|zh)/, otherPrefix) || `${otherPrefix}/`;
+const pillLabel = lang === 'en' ? '中文 ▾' : 'EN ▾';
+---
+<header class="nav">
+  <a class="nav-name" href={`/${lang}/`}>Hongkai&nbsp;Liu</a>
+  <a class="lang-pill" href={path} hreflang={other} lang={other}>{pillLabel}</a>
+</header>
