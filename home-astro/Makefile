@@ -23,7 +23,7 @@ TARGET_FOLDER := /tmp/hongkailiu.github.io-local
 
 ### checking diff before release
 .PHONY : pre-release
-pre-release:
+pre-release: build
 	echo "TARGET_FOLDER: $(TARGET_FOLDER)"
 	rm -rfv "$(TARGET_FOLDER)"
 	git clone https://github.com/hongkailiu/hongkailiu.github.io.git "$(TARGET_FOLDER)"

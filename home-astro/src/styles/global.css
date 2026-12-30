@@ -145,6 +145,9 @@ a { color: var(--accent); }
   width: 150px;
 }
 .card img { height: 34px; width: auto; }
+.icon-chip { display: inline-flex; background: var(--email-chip); border-radius: 12px; padding: 6px 8px; align-items: center; justify-content: center; }
+.icon-chip img { display: block; }
+.contact-icon img { height: 22px !important; }
 .card-title { font-size: 14px; font-weight: 600; margin-top: 8px; }
 .card-sub { font-size: 11px; color: var(--tertiary); margin-top: 2px; }
 .card .sub-link { display: block; font-size: 11px; color: var(--accent); margin-top: 2px; text-decoration: none; }

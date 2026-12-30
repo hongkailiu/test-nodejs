@@ -6,7 +6,7 @@ const { lang, active } = Astro.props;
 const t = ui[lang];
 const prefix = `/${lang}`;
 ---
-<nav class="segmented" aria-label="Views">
+<nav class="segmented" aria-label={t.views}>
   <a href={`${prefix}/`} aria-current={active === 'home' ? 'page' : undefined}>{t.home}</a>
   <a href={`${prefix}/contact/`} aria-current={active === 'contact' ? 'page' : undefined}>{t.contact}</a>
 </nav>

@@ -5,7 +5,7 @@ import Card from '../../components/Card.astro';
 import { ui } from '../../i18n/ui';
 const t = ui.zh;
 ---
-<BaseLayout lang="zh">
+<BaseLayout lang="zh" title="刘宏凯">
   <div class="column" style="padding-top: 44px;">
     <img src="/assets/i/p.jpg" alt="刘宏凯"
          style="width: 280px; max-width: 75vw; height: 180px; object-fit: cover; object-position: center 8%; border-radius: 24px; box-shadow: var(--shadow-hero);">
@@ -14,18 +14,18 @@ const t = ui.zh;
 
     <div class="card-row">
       <Card>
-        <img src="/assets/i/cv.png" alt="">
+        <span class="icon-chip"><img src="/assets/i/cv.png" alt=""></span>
         <div class="card-title">{t.resumeAndPubs}</div>
         <a class="sub-link" href="/assets/file/resume.pdf" target="_blank" rel="noopener">{t.coding} (PDF)</a>
         <a class="sub-link" href="/assets/file/publication.pdf" target="_blank" rel="noopener">{t.publications} (PDF)</a>
       </Card>
       <a class="card" href="https://github.com/hongkailiu" target="_blank" rel="noopener">
-        <img src="/assets/i/github-icon.png" alt="">
+        <span class="icon-chip"><img src="/assets/i/github-icon.png" alt=""></span>
         <div class="card-title">{t.github}</div>
         <div class="card-sub">hongkailiu</div>
       </a>
       <a class="card" href="/assets/file/gpg.pub">
-        <img src="/assets/i/gpg.png" alt="">
+        <span class="icon-chip"><img src="/assets/i/gpg.png" alt=""></span>
         <div class="card-title">{t.gpg}</div>
         <div class="card-sub">公钥</div>
       </a>
@@ -33,7 +33,7 @@ const t = ui.zh;
 
     <section style="margin-top: 26px;">
       <div class="places-label">{t.placesLabel}</div>
-      <p class="places-line">{t.anshan} 2002 → {t.dresden} → {t.beijing} 2010 → <strong>{t.montreal}</strong> 2014</p>
+      <p class="places-line">{t.anshan} → {t.dresden} 2002 → {t.beijing} 2010 → <strong>{t.montreal}</strong> 2014</p>
       <img src="/assets/i/place-map.png" alt="居住过的地方地图：鞍山、德累斯顿、北京、蒙特利尔" style="width: 100%; border-radius: 18px; box-shadow: var(--shadow);">
     </section>
   </div>

@@ -18,6 +18,7 @@ export const ui = {
     footer: '© Hongkai Liu',
     langSwitch: 'EN',
     skipToContent: 'Skip to content',
+    views: 'Views',
   },
   zh: {
     home: '主页',
@@ -40,6 +41,7 @@ export const ui = {
     langSwitch: '中文',
     // New string (not in zh.json).
     skipToContent: '跳至内容',
+    views: '视图',
   },
 } as const;
 

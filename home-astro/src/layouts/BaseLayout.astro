@@ -19,8 +19,9 @@ const buildAt = process.env.BUILD_AT ?? 'dev';
     <meta name="build-version" content={buildVersion}>
     <meta name="build-at" content={buildAt}>
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
-    <link rel="alternate" hreflang="en" href="/en/">
-    <link rel="alternate" hreflang="zh-CN" href="/zh/">
+    <link rel="alternate" hreflang="en" href="https://www.hliu.ca/en/">
+    <link rel="alternate" hreflang="zh-CN" href="https://www.hliu.ca/zh/">
+    <link rel="canonical" href={`https://www.hliu.ca${Astro.url.pathname}`}>
     <title>{title}</title>
   </head>
   <body>
