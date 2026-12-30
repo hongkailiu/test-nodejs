@@ -7,7 +7,7 @@ export const ui = {
     publications: 'Publications',
     resumeAndPubs: 'Resume + Publications',
     github: 'GitHub',
-    gpg: 'GPG key',
+    gpg: 'GPG',
     placesLabel: 'Enjoy goal-pursuing journeys',
     anshan: 'Anshan',
     dresden: 'Dresden',
