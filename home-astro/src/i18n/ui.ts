@@ -1,0 +1,46 @@
+export const ui = {
+  en: {
+    home: 'Home',
+    contact: 'Contact',
+    tagline: 'Coding for living, living for fun.',
+    coding: 'Resume',
+    publications: 'Publications',
+    resumeAndPubs: 'Resume + Publications',
+    github: 'GitHub',
+    gpg: 'GPG key',
+    placesLabel: 'Enjoy goal-pursuing journeys',
+    anshan: 'Anshan',
+    dresden: 'Dresden',
+    beijing: 'Beijing',
+    montreal: 'Montreal',
+    contactHeading: 'Contact me',
+    contactSubline: 'The fastest ways to reach me.',
+    footer: '© Hongkai Liu',
+    langSwitch: 'EN',
+    skipToContent: 'Skip to content',
+  },
+  zh: {
+    home: '主页',
+    contact: '找我',
+    tagline: '编码目的是生活而生活为的是快乐',
+    coding: '简历',
+    publications: '论文',
+    resumeAndPubs: '简历 + 论文',
+    github: 'GitHub',
+    gpg: 'GPG.pub',
+    placesLabel: '重视结果而且享受过程',
+    anshan: '鞍山',
+    dresden: '德累斯顿',
+    beijing: '北京',
+    montreal: '蒙特利尔',
+    contactHeading: '联系我',
+    // New string (not in zh.json): translated in the same casual tone.
+    contactSubline: '最快的联系方式。',
+    footer: '© 刘宏凯',
+    langSwitch: '中文',
+    // New string (not in zh.json).
+    skipToContent: '跳至内容',
+  },
+} as const;
+
+export type Lang = keyof typeof ui;
