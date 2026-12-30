@@ -1,10 +1,39 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import SegmentedControl from '../../components/SegmentedControl.astro';
+import { ui } from '../../i18n/ui';
+const t = ui.en;
 ---
-<BaseLayout lang="en">
+<BaseLayout lang="en" title="Contact · Hongkai Liu">
   <div class="column" style="padding-top: 44px;">
     <SegmentedControl lang="en" active="contact" />
-    <p class="tagline">placeholder</p>
+    <h2 style="font-size: 40px; letter-spacing: -0.02em; font-weight: 700; margin: 22px 0 4px;">{t.contactHeading}</h2>
+    <p style="color: var(--secondary); margin: 0;">{t.contactSubline}</p>
+
+    <div class="card-row">
+      <button class="card email-card" type="button" aria-label="Send me email" style="cursor: pointer; border: 0; font: inherit; text-align: left;">
+        <img src="/assets/i/gmail.png" alt="Gmail" style="height: 38px; width: auto;">
+        <div class="card-title">Email</div>
+        <div class="card-sub">email me</div>
+      </button>
+      <a class="card" href="https://www.linkedin.com/in/hongkailiu" target="_blank" rel="noopener">
+        <img src="/assets/i/linkedin-icon.png" alt="" style="height: 38px; width: auto;">
+        <div class="card-title">LinkedIn</div>
+        <div class="card-sub">in/hongkailiu</div>
+      </a>
+      <a class="card" href="https://www.facebook.com/hongkailiu" target="_blank" rel="noopener">
+        <img src="/assets/i/facebook-icon.png" alt="" style="height: 38px; width: auto;">
+        <div class="card-title">Facebook</div>
+        <div class="card-sub">hongkailiu</div>
+      </a>
+    </div>
   </div>
+  <script>
+    // Address assembled at click time from char codes; never present in plaintext.
+    const c = [108, 105, 117, 104, 107, 97, 105, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109];
+    const addr = String.fromCharCode(...c);
+    document.querySelectorAll('.email-card').forEach((el) => {
+      el.addEventListener('click', () => { window.location.href = 'mailto:' + addr; });
+    });
+  </script>
 </BaseLayout>
