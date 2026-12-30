@@ -14,7 +14,6 @@ export const ui = {
     beijing: 'Beijing',
     montreal: 'Montreal',
     contactHeading: 'Contact me',
-    contactSubline: 'The fastest ways to reach me.',
     footer: '© Hongkai Liu',
     langSwitch: 'EN',
     skipToContent: 'Skip to content',
@@ -36,7 +35,6 @@ export const ui = {
     montreal: '蒙特利尔',
     contactHeading: '联系我',
     // New string (not in zh.json): translated in the same casual tone.
-    contactSubline: '最快的联系方式。',
     footer: '© 刘宏凯',
     langSwitch: '中文',
     // New string (not in zh.json).
