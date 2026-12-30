@@ -11,6 +11,8 @@ const path = Astro.url.pathname.replace(/^\/(en|zh)/, otherPrefix) || `${otherPr
 const pillLabel = lang === 'en' ? '中文 ▾' : 'EN ▾';
 ---
 <header class="nav">
-  <a class="nav-name" href={`/${lang}/`}>Hongkai&nbsp;Liu</a>
-  <a class="lang-pill" href={path} hreflang={other} lang={other}>{pillLabel}</a>
+  <div class="nav-inner">
+    <a class="nav-name" href={`/${lang}/`}>Hongkai&nbsp;Liu</a>
+    <a class="lang-pill" href={path} hreflang={other} lang={other}>{pillLabel}</a>
+  </div>
 </header>

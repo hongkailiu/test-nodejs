@@ -73,14 +73,18 @@ a { color: var(--accent); }
   position: sticky;
   top: 0;
   z-index: 20;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 20px;
   background: var(--nav-bg);
   -webkit-backdrop-filter: blur(12px) saturate(180%);
   backdrop-filter: blur(12px) saturate(180%);
   border-bottom: 1px solid var(--hairline);
+}
+.nav-inner {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 10px 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .nav-name {
   font-size: 21px;
@@ -90,7 +94,6 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 .lang-pill {
-  margin-right: 88px;
   font-size: 12px;
   color: var(--tertiary);
   border: 1px solid var(--hairline-strong);
