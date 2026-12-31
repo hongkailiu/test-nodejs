@@ -217,3 +217,18 @@ a { color: var(--accent); }
 }
 .lang-menu a:hover { background: var(--control-bg); }
 .lang-menu a[aria-current='true'] { font-weight: 600; }
+
+.view-tabs-wrap {
+  position: sticky;
+  top: 46px;
+  z-index: 15;
+  background: var(--nav-bg);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(180%);
+  border-bottom: 1px solid var(--hairline);
+  margin-top: 22px;
+}
+.view-tabs {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
