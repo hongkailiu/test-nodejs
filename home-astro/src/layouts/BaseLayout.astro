@@ -26,7 +26,10 @@ const buildAt = process.env.BUILD_AT ?? 'dev';
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skipToContent}</a>
-    <Nav lang={lang} />
+    <div class="pinned-top">
+      <Nav lang={lang} />
+      {Astro.slots.has('tabs') && <slot name="tabs" />}
+    </div>
     <GitHubCorner />
     <main id="main">
       <slot />
