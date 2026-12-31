@@ -186,7 +186,7 @@ a { color: var(--accent); }
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
-  min-width: 150px;
+  width: max-content;
   background: var(--card);
   border: 1px solid var(--hairline);
   border-radius: 12px;
