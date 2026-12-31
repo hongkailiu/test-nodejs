@@ -94,6 +94,9 @@ a { color: var(--accent); }
   text-decoration: none;
 }
 .lang-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-size: 12px;
   color: var(--tertiary);
   border: 1px solid var(--hairline-strong);
