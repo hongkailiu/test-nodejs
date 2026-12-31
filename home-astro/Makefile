@@ -33,7 +33,6 @@ pre-release: build
 	git -C "$(TARGET_FOLDER)" checkout CNAME
 	git -C "$(TARGET_FOLDER)" checkout Makefile
 	git -C "$(TARGET_FOLDER)" checkout version.json
-	git -C "$(TARGET_FOLDER)" checkout .travis.yml
 	git -C "$(TARGET_FOLDER)" add .
 	git -C "$(TARGET_FOLDER)" status -s
 	test -n "$$(git -C "$(TARGET_FOLDER)" status -s)"
