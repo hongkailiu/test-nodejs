@@ -36,6 +36,9 @@
 
 html { color-scheme: light dark; }
 
+/* contain off-screen elements (e.g. skip link) so the page never scrolls sideways */
+html, body { overflow-x: clip; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -175,11 +178,17 @@ a { color: var(--accent); }
   margin-top: 40px;
 }
 
+@media (max-width: 500px) {
+  /* keep the ribbon clear of the language dropdown trigger */
+  .nav-inner { padding-right: 72px; }
+  .github-corner svg { width: 64px; height: 64px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .github-corner .octo-arm { animation: none !important; }
 }
 
-.lang-dropdown { position: relative; }
+.lang-dropdown { position: relative; z-index: 45; }
 .lang-dropdown .lang-pill { cursor: pointer; list-style: none; user-select: none; }
 .lang-dropdown summary::-webkit-details-marker { display: none; }
 .lang-menu {
