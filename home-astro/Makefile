@@ -33,7 +33,6 @@ pre-release: build
 	cp -rv ./docs/. "$(TARGET_FOLDER)"
 	git -C "$(TARGET_FOLDER)" checkout README.md
 	git -C "$(TARGET_FOLDER)" checkout CNAME
-	git -C "$(TARGET_FOLDER)" checkout Makefile
 	git -C "$(TARGET_FOLDER)" add .
 	git -C "$(TARGET_FOLDER)" status -s
 	test -n "$$(git -C "$(TARGET_FOLDER)" status -s)"
