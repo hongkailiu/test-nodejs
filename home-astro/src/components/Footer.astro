@@ -4,17 +4,19 @@ import { ui, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = ui[lang];
+const buildLabel = lang === 'zh' ? '构建' : 'build';
 ---
 <footer class="footer">
-  <div class="column">{t.footer} · <span id="build-info">build dev</span></div>
+  <div class="column">{t.footer} · <span id="build-info" data-label={buildLabel}>{buildLabel} dev</span></div>
 </footer>
 <script>
   fetch('/version.json')
     .then((r) => (r.ok ? r.json() : null))
     .then((d) => {
-      if (!d) return;
       const el = document.getElementById('build-info');
-      if (el) el.textContent = `build ${d.version} · ${d.builtAt}`;
+      if (!d || !el) return;
+      const ts = String(d.builtAt || '').replace('T', ' ');
+      el.textContent = `${el.dataset.label} ${d.version} (${ts})`;
     })
-    .catch(() => { /* keep the 'build dev' placeholder */ });
+    .catch(() => { /* keep the dev placeholder */ });
 </script>
