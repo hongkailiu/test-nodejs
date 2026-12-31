@@ -178,3 +178,33 @@ a { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) {
   .github-corner .octo-arm { animation: none !important; }
 }
+
+.lang-dropdown { position: relative; }
+.lang-dropdown .lang-pill { cursor: pointer; list-style: none; user-select: none; }
+.lang-dropdown summary::-webkit-details-marker { display: none; }
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 150px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 6px;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+}
+.lang-menu a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 13px;
+}
+.lang-menu a:hover { background: var(--control-bg); }
+.lang-menu a[aria-current='true'] { font-weight: 600; }

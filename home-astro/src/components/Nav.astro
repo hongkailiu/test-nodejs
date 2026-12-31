@@ -4,17 +4,28 @@ import { ui, type Lang } from '../i18n/ui';
 interface Props { lang: Lang; }
 const { lang } = Astro.props;
 const t = ui[lang];
-const other: Lang = lang === 'en' ? 'zh' : 'en';
-const otherPrefix = `/${other}`;
-// Swap only the leading locale segment; default to that locale's home.
-const path = Astro.url.pathname.replace(/^\/(en|zh)/, otherPrefix) || `${otherPrefix}/`;
 const pillLabel = lang === 'en' ? 'EN ▾' : '中文 ▾';
 const flag = lang === 'en' ? '/assets/i/uk-icon.png' : '/assets/i/china-icon.png';
 const flagAlt = lang === 'en' ? 'UK flag' : 'China flag';
+const enPath = Astro.url.pathname.replace(/^\/(en|zh)/, '/en') || '/en/';
+const zhPath = Astro.url.pathname.replace(/^\/(en|zh)/, '/zh') || '/zh/';
 ---
 <header class="nav">
   <div class="nav-inner">
     <a class="nav-name" href={`/${lang}/`}>Hongkai&nbsp;Liu</a>
-    <a class="lang-pill" href={path} hreflang={other} lang={other}><img src={flag} alt={flagAlt} style="height: 14px; width: auto;">{pillLabel}</a>
+    <details class="lang-dropdown">
+      <summary class="lang-pill" aria-label="Select language"><img src={flag} alt={flagAlt} style="height: 14px; width: auto;">{pillLabel}</summary>
+      <div class="lang-menu" role="menu">
+        <a role="menuitem" href={enPath} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}><img src="/assets/i/uk-icon.png" alt="" style="height: 14px; width: auto;">English{lang === 'en' ? ' ✓' : ''}</a>
+        <a role="menuitem" href={zhPath} hreflang="zh-CN" lang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}><img src="/assets/i/china-icon.png" alt="" style="height: 14px; width: auto;">中文{lang === 'zh' ? ' ✓' : ''}</a>
+      </div>
+    </details>
   </div>
+<script>
+  const d = document.querySelector('.lang-dropdown');
+  if (d) {
+    document.addEventListener('click', (e) => { if (!d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') d.open = false; });
+  }
+</script>
 </header>
