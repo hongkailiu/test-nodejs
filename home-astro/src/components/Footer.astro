@@ -14,7 +14,7 @@ const t = ui[lang];
     .then((d) => {
       if (!d) return;
       const el = document.getElementById('build-info');
-      if (el) el.textContent = `build ${d.githubPagesVersion} · ${d.githubPagesBuildTime}`;
+      if (el) el.textContent = `build ${d.version} · ${d.builtAt}`;
     })
     .catch(() => { /* keep the 'build dev' placeholder */ });
 </script>

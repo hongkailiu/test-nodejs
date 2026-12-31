@@ -18,6 +18,8 @@ build: clean
 	echo "built at $(BUILD_AT)"
 	$(npm_cmd)
 	npm run build
+	printf '{"version": "%s", "builtAt": "%s"}\n' "$(BUILD_VERSION)" "$(BUILD_AT)" > ./docs/version.json
+	cat ./docs/version.json
 
 TARGET_FOLDER := /tmp/hongkailiu.github.io-local
 
@@ -32,16 +34,10 @@ pre-release: build
 	git -C "$(TARGET_FOLDER)" checkout README.md
 	git -C "$(TARGET_FOLDER)" checkout CNAME
 	git -C "$(TARGET_FOLDER)" checkout Makefile
-	git -C "$(TARGET_FOLDER)" checkout version.json
 	git -C "$(TARGET_FOLDER)" add .
 	git -C "$(TARGET_FOLDER)" status -s
 	test -n "$$(git -C "$(TARGET_FOLDER)" status -s)"
 	git -C "$(TARGET_FOLDER)" commit -m "$$(git log --oneline -1)"
-	make -C "$(TARGET_FOLDER)" generate-version
-	git -C "$(TARGET_FOLDER)" --no-pager diff
-	git -C "$(TARGET_FOLDER)" add .
-	git -C "$(TARGET_FOLDER)" status
-	git -C "$(TARGET_FOLDER)" commit -m "Update version.json"
 	git -C "$(TARGET_FOLDER)" --no-pager log -3
 
 ### release
