@@ -36,8 +36,6 @@
 
 html { color-scheme: light dark; }
 
-/* contain off-screen elements (e.g. skip link) so the page never scrolls sideways */
-html, body { overflow-x: clip; }
 
 body {
   margin: 0;
