@@ -6,7 +6,7 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <footer class="footer">
-  <div class="column">{t.footer} · <span id="build-info">build —</span></div>
+  <div class="column">{t.footer} · <span id="build-info">build dev</span></div>
 </footer>
 <script>
   fetch('/version.json')
@@ -16,5 +16,5 @@ const t = ui[lang];
       const el = document.getElementById('build-info');
       if (el) el.textContent = `build ${d.githubPagesVersion} · ${d.githubPagesBuildTime}`;
     })
-    .catch(() => {});
+    .catch(() => { /* keep the 'build dev' placeholder */ });
 </script>
