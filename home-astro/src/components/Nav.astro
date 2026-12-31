@@ -16,8 +16,8 @@ const zhPath = Astro.url.pathname.replace(/^\/(en|zh)/, '/zh') || '/zh/';
     <details class="lang-dropdown">
       <summary class="lang-pill" aria-label="Select language"><img src={flag} alt={flagAlt} style="height: 14px; width: auto;">{pillLabel}</summary>
       <div class="lang-menu" role="menu">
-        <a role="menuitem" href={enPath} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}><img src="/assets/i/uk-icon.png" alt="" style="height: 14px; width: auto;">English{lang === 'en' ? ' ✓' : ''}</a>
-        <a role="menuitem" href={zhPath} hreflang="zh-CN" lang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}><img src="/assets/i/china-icon.png" alt="" style="height: 14px; width: auto;">中文{lang === 'zh' ? ' ✓' : ''}</a>
+        <a role="menuitem" href={enPath} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}><img src="/assets/i/uk-icon.png" alt="" style="height: 14px; width: auto;">English</a>
+        <a role="menuitem" href={zhPath} hreflang="zh-CN" lang="zh-CN" aria-current={lang === 'zh' ? 'true' : undefined}><img src="/assets/i/china-icon.png" alt="" style="height: 14px; width: auto;">中文</a>
       </div>
     </details>
   </div>
