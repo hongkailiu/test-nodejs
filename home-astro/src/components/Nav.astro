@@ -7,12 +7,13 @@ const t = ui[lang];
 const pillLabel = lang === 'en' ? 'EN ▾' : '中文 ▾';
 const flag = lang === 'en' ? '/assets/i/uk-icon.png' : '/assets/i/china-icon.png';
 const flagAlt = lang === 'en' ? 'UK flag' : 'China flag';
+const name = lang === 'zh' ? '刘宏凯' : 'Hongkai Liu';
 const enPath = Astro.url.pathname.replace(/^\/(en|zh)/, '/en') || '/en/';
 const zhPath = Astro.url.pathname.replace(/^\/(en|zh)/, '/zh') || '/zh/';
 ---
 <header class="nav">
   <div class="nav-inner">
-    <a class="nav-name" href={`/${lang}/`}>Hongkai&nbsp;Liu</a>
+    <a class="nav-name" href={`/${lang}/`}>{name}</a>
     <details class="lang-dropdown">
       <summary class="lang-pill" aria-label="Select language"><img src={flag} alt={flagAlt} style="height: 14px; width: auto;">{pillLabel}</summary>
       <div class="lang-menu" role="menu">
