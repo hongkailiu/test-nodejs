@@ -8,9 +8,9 @@ const other: Lang = lang === 'en' ? 'zh' : 'en';
 const otherPrefix = `/${other}`;
 // Swap only the leading locale segment; default to that locale's home.
 const path = Astro.url.pathname.replace(/^\/(en|zh)/, otherPrefix) || `${otherPrefix}/`;
-const pillLabel = lang === 'en' ? '中文 ▾' : 'EN ▾';
-const flag = lang === 'en' ? '/assets/i/china-icon.png' : '/assets/i/uk-icon.png';
-const flagAlt = lang === 'en' ? 'China flag' : 'UK flag';
+const pillLabel = lang === 'en' ? 'EN ▾' : '中文 ▾';
+const flag = lang === 'en' ? '/assets/i/uk-icon.png' : '/assets/i/china-icon.png';
+const flagAlt = lang === 'en' ? 'UK flag' : 'China flag';
 ---
 <header class="nav">
   <div class="nav-inner">
