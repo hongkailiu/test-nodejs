@@ -28,7 +28,7 @@ pre-release: build
 	rm -rfv "$(TARGET_FOLDER)"
 	git clone git@github.com:hongkailiu/hongkailiu.github.io.git "$(TARGET_FOLDER)"
 	rm -rfv "$(TARGET_FOLDER)"/*
-	cp -rv ./docs/* "$(TARGET_FOLDER)"
+	cp -rv ./docs/. "$(TARGET_FOLDER)"
 	git -C "$(TARGET_FOLDER)" checkout README.md
 	git -C "$(TARGET_FOLDER)" checkout CNAME
 	git -C "$(TARGET_FOLDER)" checkout Makefile
