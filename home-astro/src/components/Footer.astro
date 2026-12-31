@@ -6,5 +6,15 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 <footer class="footer">
-  <div class="column">{t.footer} · <a href="/en/" style="color: inherit;">English</a> / <a href="/zh/" style="color: inherit;">中文</a></div>
+  <div class="column">{t.footer} · <span id="build-info">build —</span></div>
 </footer>
+<script>
+  fetch('/version.json')
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d) return;
+      const el = document.getElementById('build-info');
+      if (el) el.textContent = `build ${d.githubPagesVersion} · ${d.githubPagesBuildTime}`;
+    })
+    .catch(() => {});
+</script>
