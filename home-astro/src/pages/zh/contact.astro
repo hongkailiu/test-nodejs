@@ -25,6 +25,18 @@ const t = ui.zh;
         <div class="card-title">脸书</div>
         <div class="card-sub">hongkailiu</div>
       </a>
+      <button class="card wechat-card" type="button" aria-label="查看我的微信二维码" style="cursor: pointer; border: 0; font: inherit; text-align: left;">
+        <span class="icon-chip contact-icon"><img src="/assets/i/wechat-icon.png" alt="" style="width: auto;"></span>
+        <div class="card-title">微信</div>
+        <div class="card-sub">扫码加我</div>
+      </button>
+    </div>
+  </div>
+
+  <div class="wechat-lightbox" hidden>
+    <div class="wechat-lightbox-inner" role="dialog" aria-modal="true" aria-label="微信二维码">
+      <img src="/assets/i/wechat-hongkailiu.png" alt="微信二维码" style="width: min(320px, 80vw); height: auto; border-radius: 12px;">
+      <p style="margin: 12px 0 0; font-size: 13px; opacity: 0.85;">扫码加我 on WeChat · 点击任意处关闭</p>
     </div>
   </div>
   <script>
@@ -33,5 +45,17 @@ const t = ui.zh;
     document.querySelectorAll('.email-card').forEach((el) => {
       el.addEventListener('click', () => { window.location.href = 'mailto:' + addr; });
     });
+
+    const lb = document.querySelector('.wechat-lightbox');
+    const openLb = () => { lb.hidden = false; document.body.style.overflow = 'hidden'; };
+    const closeLb = () => { lb.hidden = true; document.body.style.overflow = ''; };
+    document.querySelectorAll('.wechat-card').forEach((el) => el.addEventListener('click', openLb));
+    lb.addEventListener('click', closeLb);
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
   </script>
+<style>
+  .wechat-lightbox { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 24px; }
+  .wechat-lightbox[hidden] { display: none; }
+  .wechat-lightbox-inner { background: var(--card); border-radius: 18px; padding: 24px; text-align: center; box-shadow: var(--shadow); }
+</style>
 </BaseLayout>
